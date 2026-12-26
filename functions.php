@@ -20,6 +20,23 @@ function vpdl_bsm_setup() {
 }
 add_action( 'after_setup_theme', 'vpdl_bsm_setup' );
 
+// Auto Site Title & Tagline (runs when theme is activated).
+function vpdl_bsm_auto_site_identity() {
+	update_option( 'blogname', 'VPDL Building Surveying' );
+	update_option( 'blogdescription', 'Party Wall Notices, Schedules of Condition & Building Surveys · No VAT Charged' );
+}
+add_action( 'after_switch_theme', 'vpdl_bsm_auto_site_identity' );
+
+// Auto SEO Meta Description.
+function vpdl_bsm_meta_description() {
+	$desc = get_bloginfo( 'description' );
+	if ( empty( $desc ) ) {
+		$desc = 'Party Wall Notices, Schedules of Condition & Building Surveys · No VAT Charged';
+	}
+	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
+}
+add_action( 'wp_head', 'vpdl_bsm_meta_description', 1 );
+
 function vpdl_bsm_enqueue_assets() {
 	$style_path = get_stylesheet_directory() . '/style.css';
 	$version    = file_exists( $style_path ) ? (string) filemtime( $style_path ) : '1.0.0';
