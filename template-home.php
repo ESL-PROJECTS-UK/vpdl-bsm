@@ -12,20 +12,23 @@ $pulse    = vpdl_bsm_pulse_urls();
 $img_base = get_stylesheet_directory_uri() . '/assets/img/';
 $logo_url = $img_base . 'logo.png';
 
+$top_banner_text = 'Serving Homeowners, Landlords & Developers All Over the UK';
+
 $scopes = array(
-	array( 'title' => 'Party Wall Notice', 'sub' => 'Sections 1, 2 & 6 notices' ),
-	array( 'title' => 'Schedule of Condition', 'sub' => 'Pre-works photographic log' ),
-	array( 'title' => 'Building Survey', 'sub' => 'Defect & structural checks' ),
-	array( 'title' => 'Party Wall Award', 'sub' => 'Agreed surveyor workflow' ),
+	array( 'title' => 'Party Wall Notice', 'sub' => 'Sections 1, 3 & 6 notices' ),
+	array( 'title' => 'Schedule of Condition', 'sub' => 'Pre-works photographic record' ),
+	array( 'title' => 'Building Survey', 'sub' => 'Defect & structural inspections' ),
+	array( 'title' => 'Party Wall Award', 'sub' => 'Agreed surveyor process' ),
 );
 
 $notices = array(
-	array( 'time' => '1 MONTH', 'title' => 'Section 1 — Line of Junction Notice', 'desc' => 'Required before building a new wall up to or astride the boundary line.' ),
-	array( 'time' => '2 MONTHS', 'title' => 'Section 3 — Party Structure Notice', 'desc' => 'Required for structural alterations, steel beam pockets, or cutting into a shared wall.' ),
-	array( 'time' => '1 MONTH', 'title' => 'Section 6 — Adjacent Excavation Notice', 'desc' => 'Required for foundations excavated within 3m or 6m of neighbouring structures.' ),
+	array( 'time' => '1 MONTH', 'title' => 'Section 1 — Line of Junction Notice', 'desc' => 'Usually needed before building a new wall up to or along a shared boundary line.' ),
+	array( 'time' => '2 MONTHS', 'title' => 'Section 3 — Party Structure Notice', 'desc' => 'Usually needed for structural work, steel beam supports, or cutting into a shared wall.' ),
+	array( 'time' => '1 MONTH', 'title' => 'Section 6 — Adjacent Excavation Notice', 'desc' => 'Usually needed when digging foundations within 3m or 6m of neighbouring buildings.' ),
 );
 
 $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'] ), $pulse['estimate'] );
+$whatsapp_expert_url  = add_query_arg( 'text', rawurlencode( 'Hi VPDL, I would like to speak to an expert about my building survey or Party Wall notice.' ), $brand['whatsapp'] );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -39,9 +42,9 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 	<div class="bsm-topbar">
 		<div class="bsm-wrap bsm-topbar-inner">
-			<span><?php echo esc_html( $brand['host'] ); ?> · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span><?php echo esc_html( $top_banner_text ); ?></span>
 			<span>
-				<a href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
+				<a href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
@@ -54,14 +57,14 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Logo">
+					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Building Surveying Logo">
 				<?php endif; ?>
 				<span class="bsm-brand-tag"><?php echo esc_html( $brand['code'] ); ?></span>
 			</a>
 			<div class="bsm-actions">
-				<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
+				<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
 				<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $pulse['contact'] ); ?>">Contact Us</a>
-				<a class="bsm-btn bsm-btn-primary" id="bsmHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
+				<a class="bsm-btn bsm-btn-primary" id="bsmHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 			</div>
 		</div>
 	</header>
@@ -71,22 +74,22 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 		<section class="bsm-hero">
 			<div class="bsm-wrap bsm-hero-grid">
 				<div>
-					<span class="bsm-kicker">Building Survey &amp; Party Wall · <?php echo esc_html( $brand['vat_note'] ); ?></span>
-					<h1>Clear <span>surveys &amp; Party Wall</span> compliance before works start.</h1>
-					<p class="bsm-lead">Schedules of condition, statutory Party Wall Act 1996 notices, defect diagnostics, and surveyor coordination — tracked cleanly in your Pulse dashboard.</p>
+					<span class="bsm-kicker">Building Surveys &amp; Party Wall · All Over the UK</span>
+					<h1>Clear <span>building surveys &amp; Party Wall</span> advice before work begins.</h1>
+					<p class="bsm-lead">From Schedules of Condition and Party Wall etc. Act 1996 notices to defect inspections and surveyor coordination, we keep every document organised and easy to access in your Pulse account.</p>
 					<div class="bsm-actions">
-						<a class="bsm-btn bsm-btn-primary" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
-						<a class="bsm-btn bsm-btn-blue" id="bsmHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
-						<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+						<a class="bsm-btn bsm-btn-primary" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
+						<a class="bsm-btn bsm-btn-blue" id="bsmHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
+						<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 					</div>
 					<div class="bsm-quick-checks">
 						<span><i>✓</i> Party Wall etc. Act 1996</span>
 						<span><i>✓</i> Registered in England</span>
-						<span><i>✓</i> No VAT Charged</span>
+						<span><i>✓</i> All Over the UK</span>
 					</div>
 				</div>
 				<div class="bsm-hero-media">
-					<img src="<?php echo esc_url( $img_base . '4.jpg' ); ?>" alt="Building Survey and Adjoining Property Inspection">
+					<img src="<?php echo esc_url( $img_base . '4.jpg' ); ?>" alt="UK Building Survey and Adjoining Property Party Wall Inspection">
 				</div>
 			</div>
 		</section>
@@ -96,8 +99,8 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 			<div class="bsm-wrap bsm-split-layout">
 				<div>
 					<div class="bsm-section-head">
-						<h2>Party Wall Notice &amp; Survey Guide</h2>
-						<p>Select your survey or notice type below to launch a 60-second estimate inside Pulse.</p>
+						<h2>Party Wall Notice &amp; Building Survey Guide</h2>
+						<p>Choose the survey or notice type you need below to create your budget estimate in Pulse.</p>
 					</div>
 
 					<div class="bsm-scope-grid" role="group" aria-label="BSM scope selector">
@@ -127,17 +130,17 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 				</div>
 
 				<aside class="bsm-aside-card">
-					<img src="<?php echo esc_url( $img_base . '2.jpg' ); ?>" alt="Schedule of Condition Record">
+					<img src="<?php echo esc_url( $img_base . '2.jpg' ); ?>" alt="Schedule of Condition Photographic Survey Record">
 					<div class="bsm-aside-body">
-						<h3>Pulse Document Vault</h3>
-						<p>Every notice, schedule of condition, and customer estimate is stored for read and PDF download inside Pulse.</p>
+						<h3>Your Project Document Vault</h3>
+						<p>Keep every Party Wall notice, Schedule of Condition, and estimate stored in one secure place for easy viewing and PDF downloads.</p>
 						<ul class="bsm-aside-list">
-							<li>Boundary &amp; adjoining owner checks</li>
-							<li>Dated photographic baseline logs</li>
-							<li>Instant 60-second estimate routing</li>
-							<li>Direct customer PDF downloads</li>
+							<li>Boundary and adjoining owner checks</li>
+							<li>Dated photographic baseline records</li>
+							<li>Quick online budget estimates</li>
+							<li>Direct PDF report downloads</li>
 						</ul>
-						<a class="bsm-btn bsm-btn-primary bsm-btn-full" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard ↗</a>
+						<a class="bsm-btn bsm-btn-primary bsm-btn-full" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs ↗</a>
 					</div>
 				</aside>
 			</div>
@@ -148,13 +151,13 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 			<div class="bsm-wrap">
 				<div class="bsm-cta-band">
 					<div>
-						<span class="bsm-kicker bsm-kicker-light">Pulse Customer Portal</span>
-						<h2>Access your survey &amp; Party Wall estimates.</h2>
-						<p>Sign in to Pulse to read and download estimates, or contact <?php echo esc_html( $brand['email'] ); ?> / WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
+						<span class="bsm-kicker bsm-kicker-light">Start Your Project</span>
+						<h2>View your building survey &amp; Party Wall estimates.</h2>
+						<p>Get started online below, or reach our team at <?php echo esc_html( $brand['email'] ); ?> and WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
 					</div>
 					<div class="bsm-actions">
-						<a class="bsm-btn bsm-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard ↗</a>
-						<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+						<a class="bsm-btn bsm-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs ↗</a>
+						<a class="bsm-btn bsm-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
 					</div>
 				</div>
 			</div>
@@ -163,11 +166,11 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0]['title'
 
 	<footer class="bsm-footer">
 		<div class="bsm-wrap bsm-topbar-inner">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · All Over the UK</span>
 			<span class="bsm-footer-links">
-				<a href="<?php echo esc_url( $brand['main_site'] ); ?>">Main Site</a>
+				<a href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 				·
-				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>

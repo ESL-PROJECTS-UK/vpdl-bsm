@@ -23,15 +23,15 @@ add_action( 'after_setup_theme', 'vpdl_bsm_setup' );
 // Auto Site Title & Tagline (runs when theme is activated).
 function vpdl_bsm_auto_site_identity() {
 	update_option( 'blogname', 'VPDL Building Surveying' );
-	update_option( 'blogdescription', 'Party Wall Notices, Schedules of Condition & Building Surveys · No VAT Charged' );
+	update_option( 'blogdescription', 'Party Wall Notices, Schedules of Condition & Building Surveys · All Over UK' );
 }
 add_action( 'after_switch_theme', 'vpdl_bsm_auto_site_identity' );
 
 // Auto SEO Meta Description.
 function vpdl_bsm_meta_description() {
 	$desc = get_bloginfo( 'description' );
-	if ( empty( $desc ) ) {
-		$desc = 'Party Wall Notices, Schedules of Condition & Building Surveys · No VAT Charged';
+	if ( empty( $desc ) || false !== stripos( $desc, 'No VAT' ) ) {
+		$desc = 'Party Wall Notices, Schedules of Condition & Building Surveys · All Over UK';
 	}
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 }
@@ -58,19 +58,23 @@ function vpdl_bsm_brand_info() {
 		'phone'      => '+44 7806 990035',
 		'whatsapp'   => 'https://wa.me/447806990035',
 		'email'      => 'info@vpdl.co.uk',
-		'vat_note'   => 'No VAT Charged',
-		'main_site'  => 'https://vpdl.co.uk',
+		'coverage'   => 'All Over UK',
 		'pulse_base' => defined( 'VPDL_PULSE_SITE_URL' ) ? untrailingslashit( VPDL_PULSE_SITE_URL ) : 'https://pulse.vpdl.co.uk',
 	);
 }
 
 function vpdl_bsm_pulse_urls() {
-	$brand = vpdl_bsm_brand_info();
-	$base  = $brand['pulse_base'];
-	$dash  = $base . '/dashboard';
+	$brand         = vpdl_bsm_brand_info();
+	$base          = $brand['pulse_base'];
+	$dash          = $base . '/dashboard';
+	$whatsapp_link = add_query_arg(
+		'text',
+		rawurlencode( 'Hi VPDL, I would like to speak to an expert about my building survey or Party Wall notice.' ),
+		$brand['whatsapp']
+	);
 
 	return array(
-		'expert'    => add_query_arg( array( 'entry' => 'expert', 'discipline' => 'bsm', 'redirect_to' => $dash ), $base . '/login' ),
+		'expert'    => $whatsapp_link,
 		'estimate'  => add_query_arg( array( 'entry' => 'estimate_60s', 'discipline' => 'bsm', 'redirect_to' => $dash ), $base . '/login' ),
 		'contact'   => add_query_arg( array( 'entry' => 'contact', 'discipline' => 'bsm', 'redirect_to' => $dash ), $base . '/login' ),
 		'dashboard' => add_query_arg( array( 'role' => 'customer', 'discipline' => 'bsm', 'tab' => 'estimates' ), $dash ),
